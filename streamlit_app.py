@@ -1,5 +1,5 @@
 import streamlit as st
-from snowflake.snowpark.context import get_active_session
+
 from snowflake.snowpark.functions import col
 
 st.title("🥤 Customize Your Smoothie! 🥤")
@@ -13,7 +13,10 @@ st.write(
     name_on_order
 )
 
-session = get_active_session()
+
+cnx = st.connection("snowflake")
+session = cnx.session()
+
 
 fruit_dataframe = (
     session.table("SMOOTHIES.PUBLIC.FRUIT_OPTIONS")
