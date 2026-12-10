@@ -1,5 +1,5 @@
 import streamlit as st
-
+import requests
 from snowflake.snowpark.functions import col
 
 st.title("🥤 Customize Your Smoothie! 🥤")
@@ -57,3 +57,11 @@ if ingredients_list:
                 "Your Smoothie is ordered, " + name_on_order + "!",
                 icon="✅"
             )
+
+# New section to display smoothiefroot nutrition information
+
+smoothiefroot_response = requests.get(
+    "https://my.smoothiefroot.com/api/fruit/watermelon"
+)
+
+st.text(smoothiefroot_response)
